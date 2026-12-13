@@ -1,4 +1,4 @@
--- Linkoteka: početna šema
+-- Breadcrumbs: početna šema
 -- Svaki red pripada jednom korisniku (user_id); RLS dozvoljava pristup samo vlasniku.
 
 create extension if not exists pgcrypto;

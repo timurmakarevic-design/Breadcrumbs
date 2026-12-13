@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Linkoteka",
+  title: "Breadcrumbs",
   description: "Kartoteka sačuvanih linkova s društvenih mreža i weba",
 };
 

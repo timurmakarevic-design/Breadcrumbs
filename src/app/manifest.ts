@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Linkoteka",
-    short_name: "Linkoteka",
+    name: "Breadcrumbs",
+    short_name: "Breadcrumbs",
     description: "Kartoteka sačuvanih linkova",
     start_url: "/",
     display: "standalone",

@@ -1,4 +1,4 @@
-# Linkoteka
+# Breadcrumbs
 
 Kartoteka sačuvanih linkova s društvenih mreža i weba. Link se pošalje kroz Share na telefonu
 (ili zalijepi na webu), a aplikacija ga obradi: kratak opis u jednoj rečenici, relevantni linkovi

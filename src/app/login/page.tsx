@@ -6,7 +6,7 @@ async function LoginPage({ searchParams }: PageProps<"/login">) {
   const next = typeof sp.next === "string" ? sp.next : "/";
   return (
     <main className="mx-auto mt-24 w-full max-w-sm px-6">
-      <h1 className="mb-1 text-2xl font-semibold">Linkoteka</h1>
+      <h1 className="mb-1 text-2xl font-semibold">Breadcrumbs</h1>
       <p className="mb-6 text-sm text-stone-500">Tvoja kartoteka sačuvanih linkova.</p>
       {typeof sp.error === "string" && <p className="mb-4 rounded bg-red-50 p-3 text-sm text-red-700">{sp.error}</p>}
       {typeof sp.info === "string" && <p className="mb-4 rounded bg-amber-50 p-3 text-sm text-amber-800">{sp.info}</p>}

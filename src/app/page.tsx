@@ -70,7 +70,7 @@ async function Home({ searchParams }: PageProps<"/">) {
       {busy && <AutoRefresh />}
       <aside className="md:w-64 md:shrink-0">
         <div className="mb-4 flex items-center justify-between">
-          <Link href="/" className="text-lg font-semibold">Linkoteka</Link>
+          <Link href="/" className="text-lg font-semibold">Breadcrumbs</Link>
           <div className="flex gap-3 text-xs text-stone-500">
             <Link href="/settings">Postavke</Link>
             <form action={signOut}><button>Odjava</button></form>

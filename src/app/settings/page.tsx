@@ -18,8 +18,8 @@ async function Settings() {
       <section className="mb-8">
         <h2 className="mb-2 font-medium">Android</h2>
         <p className="text-sm text-stone-600">
-          Otvori Linkoteku u Chromeu, u meniju (⋮) izaberi <b>Dodaj na početni ekran</b> / <b>Instaliraj aplikaciju</b>.
-          Nakon toga je Linkoteka u Share listi svake aplikacije.
+          Otvori Breadcrumbs u Chromeu, u meniju (⋮) izaberi <b>Dodaj na početni ekran</b> / <b>Instaliraj aplikaciju</b>.
+          Nakon toga je Breadcrumbs u Share listi svake aplikacije.
         </p>
       </section>
 
@@ -33,11 +33,11 @@ async function Settings() {
         <h2 className="mb-2 font-medium">iPhone: Prečica za Share</h2>
         <ol className="list-decimal space-y-1 pl-5 text-sm text-stone-700">
           <li>Napravi token iznad i kopiraj ga.</li>
-          <li>Otvori aplikaciju <b>Prečice</b> (Shortcuts) → <b>+</b>. Nazovi je „Linkoteka”.</li>
+          <li>Otvori aplikaciju <b>Prečice</b> (Shortcuts) → <b>+</b>. Nazovi je „Breadcrumbs”.</li>
           <li>Klikni ⓘ (Detalji) → uključi <b>Prikaži u Share listi</b>. Za ulaz izaberi <b>URL-ovi</b> i <b>Tekst</b>.</li>
           <li>Dodaj akciju <b>Dohvati sadržaj URL-a</b> (Get Contents of URL), adresa: <code className="rounded bg-stone-100 px-1">{origin}/api/links</code></li>
           <li>Proširi je: Metoda <b>POST</b>; Zaglavlja: <code className="rounded bg-stone-100 px-1">Authorization</code> = <code className="rounded bg-stone-100 px-1">Bearer TVOJ_TOKEN</code>; Tijelo zahtjeva <b>JSON</b>, polje <code className="rounded bg-stone-100 px-1">text</code> = <b>Ulaz prečice</b> (Shortcut Input).</li>
-          <li>Dodaj akciju <b>Prikaži obavještenje</b>: „Sačuvano u Linkoteku”.</li>
+          <li>Dodaj akciju <b>Prikaži obavještenje</b>: „Sačuvano u Breadcrumbs”.</li>
         </ol>
       </section>
     </main>
