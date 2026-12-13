@@ -4,7 +4,9 @@ import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
 import { z } from "zod/v4";
 import type { Extracted } from "./extract";
 
-const client = new Anthropic();
+/** Bez ANTHROPIC_API_KEY aplikacija radi bez AI: nema opisa ni prijedloga teme. */
+export const aiEnabled = () => Boolean(process.env.ANTHROPIC_API_KEY);
+let client: Anthropic | null = null;
 
 const ResultSchema = z.object({
   summary: z.string().describe("Jedna kratka rečenica: o čemu je post i šta korisnik iz njega dobija."),
@@ -60,6 +62,8 @@ export async function analyzeLink(
     .filter(Boolean)
     .join("\n\n");
 
+  if (!aiEnabled()) return null;
+  client ??= new Anthropic();
   const response = await client.beta.messages.parse({
     model: "claude-opus-5-5",
     max_tokens: 4000,

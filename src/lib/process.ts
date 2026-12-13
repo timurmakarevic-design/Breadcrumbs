@@ -83,6 +83,18 @@ export async function processLink(db: SupabaseClient, userId: string, linkId: st
       .eq("id", linkId)
       .eq("user_id", userId);
 
+    if (!ai) {
+      // Bez AI: sačuvaj sve linkove iz posta (bez duplikata i linkova na sam post)
+      const own = new Set([link.url, ex.canonicalUrl]);
+      const all = ex.candidateLinks.filter((u) => !own.has(u)).slice(0, 30);
+      await db.from("found_links").delete().eq("link_id", linkId).eq("user_id", userId);
+      if (all.length) {
+        await db.from("found_links").insert(
+          all.map((url, i) => ({ link_id: linkId, user_id: userId, url, label: null, kind: "other", position: i })),
+        );
+      }
+    }
+
     if (ai) {
       await db.from("found_links").delete().eq("link_id", linkId).eq("user_id", userId);
       if (ai.links.length) {
